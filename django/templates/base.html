@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}Travel Planner{% endblock %}</title>
+<style>body{font:16px system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#18212b}nav{display:flex;gap:1rem;border-bottom:1px solid #ddd;padding-bottom:1rem}a{color:#075985}form{margin:1rem 0}input,textarea,select{padding:.5rem;margin:.3rem 0;max-width:100%}article{padding:1rem;border:1px solid #ddd;border-radius:8px;margin:1rem 0}.messages{color:#166534}</style></head>
+<body><nav><a href="{% url 'home' %}">Destinations</a><a href="{% url 'trip_list' %}">My trips</a>{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}" style="margin:0">{% csrf_token %}<button>Log out</button></form>{% else %}<a href="{% url 'login' %}">Log in</a><a href="{% url 'signup' %}">Sign up</a>{% endif %}</nav>
+{% for message in messages %}<p class="messages">{{ message }}</p>{% endfor %}<main>{% block content %}{% endblock %}</main></body></html>

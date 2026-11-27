@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>{{ destination.name }}, {{ destination.country }}</h1><p>{{ destination.description }}</p><p>Estimated daily budget: {{ destination.budget_per_day }}</p><p><a href="{% url 'trip_create' %}">Plan a trip here</a></p>{% endblock %}
